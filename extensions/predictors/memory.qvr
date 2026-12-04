@@ -1,0 +1,6 @@
+# The two functions use the same visit times as the published Tenure.
+export define pending_at_scan[N : Nat, W : Nat](predicted : Int[Fin N], visited : Int[Fin N], scan : Int[Fin W]) : Int[Fin W] !{} =
+    return for w : Fin W. sum over n : Fin N. select(predicted[n] < scan[w] && scan[w] < visited[n], 1, 0)
+
+export define intervening_events[W : Nat](began : Int[Fin W], scan : Int[Fin W], weight : Int[Fin W]) : Int[Fin W] !{} =
+    return for w : Fin W. sum over i : Fin W. select(began[w] < scan[i] && scan[i] < scan[w], weight[i], 0)

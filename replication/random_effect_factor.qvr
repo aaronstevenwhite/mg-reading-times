@@ -1,0 +1,8 @@
+object Batch : FinSet _
+object Width : FinSet _
+object Out : Real 1
+
+export program factor(gram : Real[Fin Batch, Fin Width, Fin Width], shift : Real[Fin Batch, Fin Width, Fin Width], left : Real[Fin Batch, Fin Width, Fin Width], right : Real[Fin Batch, Fin Width, Fin Width], log_scale : Real) : Batch -> Out
+    let precision = shift + exp(left + right + log_scale) * gram
+    let lower = cholesky(precision)
+    return lower

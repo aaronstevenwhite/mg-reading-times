@@ -1,0 +1,51 @@
+family Indices[n : Nat] : Type = Int[Fin n]
+family Dominance[n : Nat, l : Nat] : Type = Bool[Fin n, Fin l]
+
+define visit_order[N : Nat, L : Nat](
+    depth : Indices[N],
+    dominates : Dominance[N, L],
+    leaf_count : Int,
+) : Indices[N] !{} =
+    let first = for n : Fin N. min over l : Fin L. select(
+        dominates[n, l],
+        l,
+        leaf_count,
+    )
+    let earlier = for n : Fin N. sum over m : Fin N. select(
+        first[m] < first[n],
+        1,
+        0,
+    )
+    let higher = for n : Fin N. sum over m : Fin N. select(
+        first[m] == first[n] && depth[m] < depth[n],
+        1,
+        0,
+    )
+    return for n : Fin N. 2 + earlier[n] + higher[n]
+
+export define word_tenure[N : Nat, L : Nat](
+    parent : Indices[N],
+    depth : Indices[N],
+    dominates : Dominance[N, L],
+    leaf_nodes : Indices[L],
+    leaf_count : Int,
+) : Indices[L] !{} =
+    let visits <- visit_order(depth, dominates, leaf_count)
+    return for l : Fin L. visits[leaf_nodes[l]] - visits[parent[leaf_nodes[l]]]
+
+export define visits_between_words[N : Nat, L : Nat, W : Nat](
+    depth : Indices[N],
+    dominates : Dominance[N, L],
+    words : Indices[W],
+    previous : Indices[W],
+    leaf_count : Int,
+) : Indices[W] !{} =
+    let visits <- visit_order(depth, dominates, leaf_count)
+    return for w : Fin W. visits[words[w]] - select(
+        w == 0,
+        1,
+        visits[previous[w]],
+    )
+
+export define nontrivial_tenure[W : Nat](tenure : Indices[W]) : Indices[W] !{} =
+    return for w : Fin W. select(tenure[w] > 2, tenure[w] - 2, 0)

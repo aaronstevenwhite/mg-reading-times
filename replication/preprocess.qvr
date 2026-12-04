@@ -1,0 +1,6 @@
+# Center and scale the values with the sample standard deviation.
+export define standardize[N : Nat](values : Real[Fin N], count : Real) : Real[Fin N] !{} =
+    let center = (sum over i : Fin N. values[i]) / count
+    let squared = sum over i : Fin N. (values[i] - center) * (values[i] - center)
+    let scale = sqrt(squared / (count - 1.0))
+    return for i : Fin N. (values[i] - center) / scale

@@ -1,0 +1,22 @@
+import std.semiring
+
+object Tok : FinSet 12
+object Out : Real 1
+
+deduction Relative[W = std.semiring.LogProb] : Tok -> Tok [start=S, depth=5]
+    atoms span, S, N, RC, Rel, Wh, V, driver, who, followed
+    rule relative : span(I, K, Rel), span(K, J, V) |- span(I, J, RC)
+    rule relative_wh : span(I, K, Wh), span(K, J, V) |- span(I, J, RC)
+    rule attach : span(I, K, N), span(K, J, RC) |- span(I, J, S)
+    lexicon
+        "driver" : N = driver
+        "who" : Rel = who
+        "who" : Wh = who
+        "followed" : V = followed
+
+program score_relative : Tok -> Out
+    let chart = parse(Relative, sentence)
+    score structure = chart.goal_weight()
+    return structure
+
+export score_relative

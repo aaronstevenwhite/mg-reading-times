@@ -1,0 +1,6 @@
+object Coef : FinSet _
+object Out : Real 1
+
+export program variance(inverse_factor_columns : Real[Fin Coef, Fin Coef]) : Coef -> Out
+    let coefficient_variance = sum(inverse_factor_columns * inverse_factor_columns)
+    return coefficient_variance

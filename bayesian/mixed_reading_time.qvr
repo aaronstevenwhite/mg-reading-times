@@ -1,0 +1,20 @@
+object Word : FinSet _
+object Fixed : FinSet _
+object Item : FinSet _
+object Slope : FinSet _
+object PersonSlope : FinSet _
+object ReadingTime : Real 1
+
+export program reading_time(x : Real[Fin Word, Fin Fixed], z : Real[Fin Word, Fin Slope], item : Int[Fin Word], person_slope : Int[Fin Word, Fin Slope], slope_of : Int[Fin PersonSlope], rt : Real[Fin Word]) : Word -> ReadingTime
+    let beta : Fixed <- sample Normal(loc=0.0, scale=0.5)
+    let sigma <- sample HalfNormal(scale=1.0)
+    let item_sd <- sample HalfNormal(scale=0.5)
+    let by_item : Item <- sample Normal(loc=0.0, scale=item_sd)
+    let slope_sd : Slope <- sample HalfNormal(scale=0.5)
+    let person_scale = slope_sd[slope_of]
+    let by_person : PersonSlope <- sample Normal(loc=0.0, scale=person_scale)
+    let fixed = matmul(x, beta)
+    let reader = sum(z * by_person[person_slope])
+    let mu = fixed + reader + by_item[item]
+    observe rt : Word <- Normal(loc=mu, scale=sigma)
+    return mu

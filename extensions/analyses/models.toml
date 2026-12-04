@@ -1,0 +1,97 @@
+# Terms use the current word and two lags. A slope list names its lag indices.
+[models.gpt2-queue]
+family = "gpt2"
+base = "surprisal"
+terms = ["queue"]
+slopes = {queue = [0, 1]}
+reference = "gpt2-tenure"
+label = "Queue occupancy"
+
+[models.gpt2-word_clock]
+warmup = 700
+draws = 1300
+family = "gpt2"
+base = "surprisal"
+terms = ["word_clock"]
+slopes = {word_clock = [0, 1]}
+reference = "gpt2-tenure"
+label = "Intervening words"
+
+[models.gpt2-referent_clock]
+family = "gpt2"
+base = "surprisal"
+terms = ["referent_clock"]
+slopes = {referent_clock = [0, 1]}
+reference = "gpt2-tenure"
+label = "Intervening referents"
+
+[models.gpt2-tenure_queue]
+family = "gpt2"
+base = "tenure"
+terms = ["queue"]
+reference = "gpt2-tenure"
+label = "Tenure + queue occupancy"
+
+[models.gpt2-tenure_word_clock]
+family = "gpt2"
+base = "tenure"
+terms = ["word_clock"]
+reference = "gpt2-tenure"
+label = "Tenure + intervening words"
+
+[models.gpt2-tenure_referent_clock]
+warmup = 700
+draws = 1500
+family = "gpt2"
+base = "tenure"
+terms = ["referent_clock"]
+reference = "gpt2-tenure"
+label = "Tenure + intervening referents"
+
+[models.lstm-tenure_queue]
+family = "lstm"
+base = "tenure"
+terms = ["queue"]
+reference = "lstm-tenure"
+label = "Tenure + queue occupancy"
+
+[models.lstm-tenure_referent_clock]
+family = "lstm"
+base = "tenure"
+terms = ["referent_clock"]
+reference = "lstm-tenure"
+label = "Tenure + intervening referents"
+
+[models.lstm-word_clock]
+family = "lstm"
+base = "surprisal"
+surprisal_slopes = [0]
+terms = ["word_clock"]
+slopes = {word_clock = [0, 1]}
+reference = "lstm-tenure"
+label = "Intervening words"
+
+[models.lstm-referent_clock]
+family = "lstm"
+base = "surprisal"
+surprisal_slopes = [0]
+terms = ["referent_clock"]
+slopes = {referent_clock = [0, 1]}
+reference = "lstm-tenure"
+label = "Intervening referents"
+
+[models.lstm-queue]
+family = "lstm"
+base = "surprisal"
+surprisal_slopes = [0]
+terms = ["queue"]
+slopes = {queue = [0, 1]}
+reference = "lstm-tenure"
+label = "Queue occupancy"
+
+[models.lstm-tenure_word_clock]
+family = "lstm"
+base = "tenure"
+terms = ["word_clock"]
+reference = "lstm-tenure"
+label = "Tenure + intervening words"

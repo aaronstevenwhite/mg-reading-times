@@ -1,0 +1,13 @@
+object PersonDiagonal : FinSet _
+object ItemDiagonal : FinSet _
+object FixedDiagonal : FinSet _
+object Out : Real 1
+
+export program profile(person_factor : Real[Fin PersonDiagonal], item_factor : Real[Fin ItemDiagonal], fixed_factor : Real[Fin FixedDiagonal], whitened : Real[Fin FixedDiagonal], yy : Real, n : Real, df : Real, log_residual : Real, reml : Real) : FixedDiagonal -> Out
+    let rss = yy - sum(whitened * whitened)
+    let person_term = n * log_residual + sum(log(person_factor))
+    let logdet_v = 2.0 * (person_term + sum(log(item_factor)))
+    let restricted = 2.0 * reml * sum(log(fixed_factor))
+    let constant = 1.8378770664093453 * (n - reml * df)
+    let objective = 0.5 * (rss + logdet_v + restricted + constant)
+    return objective

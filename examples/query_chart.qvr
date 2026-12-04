@@ -1,0 +1,40 @@
+object ChartInput : FinSet 1
+object ChartOutput : FinSet 1
+
+family Term : Type
+    constructor Atom : String -> Term
+    constructor Position : Int -> Term
+    constructor Apply : String * Terms -> Term
+
+family Terms : Type
+    constructor Nil : Terms
+    constructor Cons : Term * Terms -> Terms
+
+family Chart : Type
+    constructor Empty : Chart
+    constructor Row : Term * Bool * Chart -> Chart
+
+family Proofs : Type
+    constructor NoProof : Proofs
+    constructor Found : Term * Proofs -> Proofs
+
+pattern Sentence = Apply("Cat", Cons(Atom("S"), Cons(Atom("End"), Nil)))
+pattern Args4(a, b, c, d) = Cons(a, Cons(b, Cons(c, Cons(d, Nil))))
+pattern Node(i, j, features, proof) = Apply("node", Args4(i, j, features, proof))
+pattern Complete(j, proof) = Node(Position(0), Position(j), Sentence, proof)
+
+define sentence_proofs(chart : Chart, end : Int) : Proofs !{} =
+    case chart
+        Empty =>
+            return NoProof
+        Row(item, weight, tail) =>
+            let rest <- sentence_proofs(tail, end)
+            case item
+                Complete(j, proof) if weight && j == end =>
+                    return Found(proof, rest)
+                _ =>
+                    return rest
+
+export program query_chart(chart : Chart, end : Int) : ChartInput -> ChartOutput
+    let proofs <- sentence_proofs(chart, end)
+    return proofs

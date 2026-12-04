@@ -1,0 +1,7 @@
+object Col : FinSet _
+object Contract : FinSet _
+object Out : Real 1
+
+export program update(gram : Real[Fin Col, Fin Col], left : Real[Fin Col, Fin Contract], right : Real[Fin Contract, Fin Col], log_scale : Real) : Col -> Out
+    let adjusted = exp(log_scale) * gram - matmul(left, right)
+    return adjusted
