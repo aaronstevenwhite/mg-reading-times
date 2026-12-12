@@ -1,5 +1,8 @@
 /data/
 /results/
 /.venv/
+/.venv-fit/
 __pycache__/
 .DS_Store
+
+/.qvr/

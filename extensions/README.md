@@ -6,11 +6,17 @@ Stabler considers how many predictions occupy the queue. Gibson measures localit
 
 ## Run
 
-Download the [study inputs](../inputs/README.md) and run the [Bayesian reference models](../bayesian/README.md) first.
+Download the [study inputs](../inputs/README.md) and run the [Bayesian reference models](../bayesian/README.md) first. Use the [parser environment](../README.md#install-the-parser) to generate the designs.
 
 ```sh
 work=results/extensions
 python -m extensions.predictors.prepare data "$work/designs"
+```
+
+Activate the [fitting environment](../README.md#reproduce-the-analyses) for the analyses and figures.
+
+```sh
+work=results/extensions
 python -m extensions.analyses.run "$work/designs" "$work/fits"
 python -m extensions.analyses.compare "$work/fits" results/bayesian "$work/designs/item-pairs.npz"
 python -m extensions.analyses.leave_item_out "$work/designs" "$work/item-holdout" gpt2-word_clock

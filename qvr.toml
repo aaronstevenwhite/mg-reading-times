@@ -1,0 +1,8 @@
+[package]
+name = "parsing"
+version = "0.1.0"
+quivers = ">=0.88,<0.89"
+modules = ["parsing.mg_parser", "parsing.tenure"]
+
+[dependencies]
+mg = "0.1.0"

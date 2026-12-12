@@ -49,8 +49,8 @@ def analyze(inputs, mgproc, output):
     sys.path.insert(0, str(mgproc))
     from mgproc import tree_from_file
 
-    if version("quivers") != "0.75.0":
-        raise RuntimeError("Install quivers==0.75.0 for this reproduction.")
+    if version("quivers") not in {"0.75.0", "0.88.0"}:
+        raise RuntimeError("Install Quivers 0.75.0 or 0.88.0 for this reproduction.")
     torch.set_num_threads(1)
     model = load(Path(__file__).with_name("tenure.qvr"))
 

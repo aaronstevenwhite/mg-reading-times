@@ -1,6 +1,12 @@
 # Minimalist Grammar parser
 
-[`mg_parser.qvr`](mg_parser.qvr) defines a deduction signature for Merge and Move and extends it with the study lexicon. Quivers runs the deduction over the sentence and the position facts supplied by [`parse_stimuli.py`](parse_stimuli.py). The full-span query returns the derivation as a proof term.
+[`mg_parser.qvr`](mg_parser.qvr) inherits the lexical feature signature from
+the [`mg` package](https://github.com/quivers-dev/mg). The study’s chart rules
+add case and wh mover slots and retain the proof terms needed to compute
+Tenure. Quivers runs this deduction over the sentence and the position facts
+from [`parse_stimuli.py`](parse_stimuli.py), returning the terms that satisfy
+the full-span query. [Install the parser](../README.md#install-the-parser)
+from the Quivers package index before running the commands below.
 
 [`tenure.qvr`](tenure.qvr) orders the nodes by their leftmost leaf in surface order, then by depth. Tenure at a word is the interval between visits to the word’s parent and the word itself. The same traversal gives the number of steps between successive pronounced words.
 
