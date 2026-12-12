@@ -35,20 +35,20 @@ def check_features(output):
         "expr",
         6,
         7,
-        ("Cat", atoms("VRel"), atoms("End")),
+        ("next", ("Cat", atoms("VRel")), atoms("end")),
         (
             "Store",
             (
                 "Chain",
                 ("coordinate", 4),
                 ("coordinate", 6),
-                ("Neg", atoms("Case"), atoms("End")),
+                ("next", ("Lce", atoms("Case")), atoms("end")),
             ),
             (
                 "Chain",
                 ("coordinate", 3),
                 ("coordinate", 4),
-                ("Neg", atoms("Wh"), atoms("End")),
+                ("next", ("Lce", atoms("Wh")), atoms("end")),
             ),
         ),
         Wildcard(name="proof"),
@@ -58,35 +58,35 @@ def check_features(output):
     substitutions = (
         (
             "object_category_must_match_selector",
-            '"followed" : Sel(Right, DP, Cat(PredRel, End))',
-            '"followed" : Sel(Right, PPn, Cat(PredRel, End))',
+            '"followed" : next(Sel(DP),next(Cat(PredRel),end))',
+            '"followed" : next(Sel(PPn),next(Cat(PredRel),end))',
             (SUBJECT, OBJECT),
             (),
         ),
         (
             "t_requires_case_licensee",
-            "head_features(rel_t,Sel(Right,VRel,Pos(Case,Cat(TRel,End))))",
-            "head_features(rel_t,Sel(Right,VRel,Pos(Wh,Cat(TRel,End))))",
+            "head_features(rel_t,next(Sel(VRel),next(Lic(Case),next(Cat(TRel),end))))",
+            "head_features(rel_t,next(Sel(VRel),next(Lic(Wh),next(Cat(TRel),end))))",
             (SUBJECT, OBJECT),
             (),
         ),
         (
             "wh_subject_must_check_licensees_in_order",
-            '"who" : Cat(Subj, Neg(Case, Neg(Wh, End)))',
-            '"who" : Cat(Subj, Neg(Wh, Neg(Case, End)))',
+            '"who" : next(Cat(Subj),next(Lce(Case),next(Lce(Wh),end)))',
+            '"who" : next(Cat(Subj),next(Lce(Wh),next(Lce(Case),end)))',
             (SUBJECT,),
             (OBJECT,),
         ),
         (
             "no_two_active_movers_with_same_first_licensee",
-            '"who" : Cat(DP, Neg(Wh, End))',
-            '"who" : Cat(DP, Neg(Case, End))',
+            '"who" : next(Cat(DP),next(Lce(Wh),end))',
+            '"who" : next(Cat(DP),next(Lce(Case),end))',
             (OBJECT,),
             (SUBJECT,),
         ),
     )
     report = {"quivers": version("quivers"), "two_distinct_movers_observed": True}
-    with TemporaryDirectory() as temporary:
+    with TemporaryDirectory(dir=HERE) as temporary:
         path = Path(temporary) / "mg_parser.qvr"
         for label, original, changed, ungrammatical, grammatical in substitutions:
             assert source.count(original) == 1

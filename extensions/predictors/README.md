@@ -4,6 +4,8 @@
 
 ## Build the designs
 
+Use the [parser environment](../../README.md#install-the-parser).
+
 ```sh
 python -m extensions.predictors.prepare data results/extensions/designs
 ```

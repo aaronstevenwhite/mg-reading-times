@@ -30,18 +30,13 @@ def referent_lexemes(grammar_path):
     """Find nominal heads and finite lexical verbs in the study lexicon."""
     lexicon = grammar_path.read_text().split("    lexicon\n", 1)[1]
     entries = re.findall(r'^\s*"([^"]+)"\s*:\s*(.+)\s+=\s+word\s*$', lexicon, re.M)
+    referent_categories = {"NameLast", "Possessor", "PredMain", "PredRel"}
     introducers = {
         word
         for word, features in entries
-        if any(
-            category in features
-            for category in (
-                "NounFeatures",
-                "Cat(NameLast,",
-                "Cat(Possessor,",
-                "Cat(PredMain,",
-                "Cat(PredRel,",
-            )
+        if "NounFeatures" in features
+        or referent_categories.intersection(
+            re.findall(r"\bCat\(\s*([A-Za-z_][A-Za-z_0-9]*)\s*(?=[,)])", features)
         )
     }
     # The lone bare nominal adjunct uses a DP entry in this grammar.

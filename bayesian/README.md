@@ -6,18 +6,20 @@ Each fold holds out one reading time. Other readings from that reader and item r
 
 ## Prepare the data
 
-Start with the [released data](../inputs/README.md) and the [parser output](../parsing/README.md). The design matrix uses the Tenure values from the parser. The released trees agree with those values on the 28 fitted sentences. A few entries in the released predictor table differ from the trees.
+Activate the [parser environment](../README.md#install-the-parser). Start with the [released data](../inputs/README.md) and the [parser output](../parsing/README.md). The design matrix uses the Tenure values from the parser. The released trees agree with those values on the 28 fitted sentences. A few entries in the released predictor table differ from the trees.
 
 ```sh
 mkdir -p results/bayesian
-python -m bayesian.check_bayesian_loo
 python -m bayesian.extension_predictors results/parsed.json results/bayesian/predictors.json
 python -m bayesian.prepare_data data results/bayesian/predictors.json results/bayesian/designs
 ```
 
 ## Fit and score the models
 
+Activate the [fitting environment](../README.md#reproduce-the-analyses) for these commands.
+
 ```sh
+python -m bayesian.check_bayesian_loo
 work=results/bayesian
 python -m bayesian.fit "$work/designs/gpt2-design.npz" gpt2 controls "$work/gpt2-controls.json"
 for family in gpt2 lstm; do

@@ -1,0 +1,144 @@
+# Written by `qvr lock` from qvr.toml and the package indexes; do not edit.
+lock-version = 2
+root = "parsing"
+dependencies = ["mg", "std"]
+
+[[grant]]
+index = "at://did:plc:f5ikyd5ukm7tugfwrqb5mbpq"
+name = "mg"
+package = "at://did:plc:f5ikyd5ukm7tugfwrqb5mbpq/dev.quivers.package.package/mg"
+status = "active"
+
+[[package]]
+name = "grammar"
+version = "0.1.0"
+source = "atproto"
+location = "at://did:plc:f5ikyd5ukm7tugfwrqb5mbpq/dev.quivers.package.package/grammar"
+commit = "e04ff123cd78f18eb84b3b24f1d59a418e006e72"
+record = "bafyreihurv74fu2j6ckcirwii6smxdrkxuw2aiazzyz4xmieoiqmj3ttmm"
+dependencies = ["std"]
+
+[[package.module]]
+path = "grammar"
+core = "bd176594599356dd040f0200806a71f1128f88fd3a7954c21ca6d75f36ed0aa2"
+interface = "35b3692befad56cf6ac18a62feb2b94ba4d8fc68d2e501d9a374f92c629b67cf"
+
+[[package.module]]
+path = "grammar.appropriateness"
+core = "79939c3df1b09ff03ade19222cfc99714afbe79e8c666d4bddb9d8a97008ea89"
+interface = "d56e28e4305cae36d8b64d33a94738e7dadb2e8d30fc1db9b0f9d6c9199a8c07"
+
+[[package.module]]
+path = "grammar.comparison"
+core = "48dac671688b5f1654857a2eba408dcf8f2c4efe5cdb86138d6cda0a2eeff20c"
+interface = "96696c482cf0a8f357c093616a45649b7d84fcad5427f00bfb95baf5506c4e8d"
+
+[[package.module]]
+path = "grammar.features"
+core = "18cd1835cb0ed2375d7abad57c33c5c0d1c8221c54b70628540a83af9bae8cbf"
+interface = "7a95cb2f0af3634bf7a02ab1168ead4c37f1a3c13f63fd4f9409666b064d9813"
+
+[[package.module]]
+path = "grammar.notation"
+core = "b2cdc0a6d7b366e73a0494bffddf377cfc163481a302a480cbae7881f7564945"
+interface = "5490f6ddf7ab76b8c1eba84b9b186f2f034d32e31a0eae67f7f5b408f5b6a58f"
+
+[[package.module]]
+path = "grammar.paths"
+core = "2e9b1e7c343dbfc2b40814b41fb2d53e3b6bd80cdfe08a3ee258e21d36d720ef"
+interface = "38b55c4892dce9357979939c0447335c5fc8107e9203ceaca0f764fa63d1da10"
+
+[[package.module]]
+path = "grammar.sign"
+core = "f79c4031ee3df372d3418fa1d03be882fc5588ceca1e0d5b86b2ecf41a9a5ce1"
+interface = "f59cfde107b0eb7cb002b3d2af562b6862fd4e53ac5a6c5bcf6ebdbcce48c6c7"
+
+[[package.module]]
+path = "grammar.sorts"
+core = "26adb22f0ff8fae8cf5b66bc5f754d311f6ea664dbfc27540e5df09d5c722057"
+interface = "09108029090120ea62e70f4f93b28d3808b195c7003c2b353a07c3af97ca5041"
+
+[[package.module]]
+path = "grammar.structures"
+core = "87b112569f1dd18af60bff737b726420c6f01bb906cfe44877a97d4fa1e94d7e"
+interface = "50ea7fcd5bb0acb00fb97b76f4b15d3c8beb787b53b61eb612d97baeaaed2899"
+
+[[package.module]]
+path = "grammar.yield"
+core = "b62d22a6b31a62cfebbe01de819d459f22ec8d44a7915dfb36abdbaf303b8fd0"
+interface = "18c4e5b34b73bee2f3006853e1cf208d6b63a3ec1f19ff257c826564c418fda1"
+
+[[package]]
+name = "mg"
+version = "0.1.0"
+source = "atproto"
+location = "at://did:plc:f5ikyd5ukm7tugfwrqb5mbpq/dev.quivers.package.package/mg"
+commit = "cb0095b12eb6fcb03b644081ee3e2ddf71bdec18"
+record = "bafyreicridm55svwqgjuwozx3fs4tzrunk4xgayrtpyxss5ytoszlss7jm"
+dependencies = ["grammar", "std"]
+
+[[package.module]]
+path = "mg"
+core = "02ac6d7605c9fb91a0db6eecbab0711524fbc057bc66f9b8fe929f9d4d3e10b6"
+interface = "a475d007f328dedc378fe16e413a1cce92bb0e2068cc55d3b3b0c1a67beecafd"
+
+[[package.module]]
+path = "mg.adjunction"
+core = "7f96415d2994954c868739154cc296b044e0941364f0d4a5ed744dc2edc0056b"
+interface = "1c18b5a0b519616c1b70bccce1861d39de03f76896ac30c9f3197ff034c89c51"
+
+[[package.module]]
+path = "mg.chains"
+core = "33c16ce5b6c34563bba9c5d83ad2acb0c7a923dc203690ecca5e981c763afa67"
+interface = "26cae8d18ce3af31bf4107e8d37be2c01060d769d93d1ae03e3ce5a77d45ddc2"
+
+[[package.module]]
+path = "mg.chart"
+core = "b62d22a6b31a62cfebbe01de819d459f22ec8d44a7915dfb36abdbaf303b8fd0"
+interface = "e9ef8e7bcbd0a10742412227976b83f8dc5ae0b5eed62380a6dbe672cf6221a5"
+
+[[package.module]]
+path = "mg.coordination"
+core = "9755882e9fdeda4c9e396626ffc0fdb5058d946e82fd8024d3222dc7d5195bc9"
+interface = "4f20c262e2d427dcb431289524196d7fc5c7a5ff9b535fc4839a54d5bf39361b"
+
+[[package.module]]
+path = "mg.dependencies"
+core = "cf29f2ffb3b2e13484d5a72f924536b1207b7e41213d987c6683f394168530ec"
+interface = "2a275dc490cb7c7a984d1743847b70c48800d86fcbd35c083822839bb069f658"
+
+[[package.module]]
+path = "mg.derivations"
+core = "4b38925d452f352799ad37bfdbdff80cbb632efa572971895ac96be5ed768272"
+interface = "bf09d8bde824b148ae14ef11cd3e0f2718a99bcbc38ce4166c5b74712ba1a081"
+
+[[package.module]]
+path = "mg.hypotheses"
+core = "bd13ed2dbe0d82d99f9d06e87f9bed5b95a29f29b32a083c9f68a104b8b3c14f"
+interface = "8c5cf0d43f6121ec9781b97a5bbc31101015489e3cc1acf671f67e575740cce5"
+
+[[package.module]]
+path = "mg.notation"
+core = "7c95f681baddb6452b573c567da30a314548a367c7fd65967dc917ea2a8e533c"
+interface = "ba879e778299dbe78db9592950c81f80458e9a636854a52388026fa3b7b0beb4"
+
+[[package.module]]
+path = "mg.recognizer"
+core = "92fcec58ccfbb66ce89bf178b5a42913f78f36e0466dcbda4124b706e7d08220"
+interface = "a0d7c3249616d62a6c1e933ddf66362a6749a4a49d855f286acc8b09f0f94eb8"
+
+[[package.module]]
+path = "mg.selection"
+core = "aac8c894271202a9e3daadef10065c92fee1cfb6cf670eb0bfececb47ef3f23b"
+interface = "8f19653156797710a82b0c02bb98acda6e2dd2000c0a293b9d422ab3029cba1f"
+
+[[package.module]]
+path = "mg.third"
+core = "307c12f5ede5021fcc3e52c2e52636a809d7a6cf056b77af01bb7172e09250e0"
+interface = "9b8cb73cb81bdce3d3a831efd93ba2405f9612071561a6df7560a56610a595f8"
+
+[[package]]
+name = "std"
+version = "0.88.0"
+source = "builtin"
+dependencies = []

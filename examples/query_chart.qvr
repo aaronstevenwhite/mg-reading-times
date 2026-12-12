@@ -18,7 +18,7 @@ family Proofs : Type
     constructor NoProof : Proofs
     constructor Found : Term * Proofs -> Proofs
 
-pattern Sentence = Apply("Cat", Cons(Atom("S"), Cons(Atom("End"), Nil)))
+pattern Sentence = Apply("next", Cons(Apply("Cat", Cons(Atom("S"), Nil)), Cons(Atom("end"), Nil)))
 pattern Args4(a, b, c, d) = Cons(a, Cons(b, Cons(c, Cons(d, Nil))))
 pattern Node(i, j, features, proof) = Apply("node", Args4(i, j, features, proof))
 pattern Complete(j, proof) = Node(Position(0), Position(j), Sentence, proof)
